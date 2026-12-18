@@ -112,5 +112,3 @@ define Package/$(PKG_NAME)/postrm
 
 exit 0
 endef
-
-$(eval $(call BuildPackage,$(PKG_NAME)))
