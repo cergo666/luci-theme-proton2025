@@ -6,7 +6,7 @@
 -#}
 
 {%
-	const boardinfo = ubus.call('system', 'board');
+	const boardinfo = ubus.call('system', 'board') || {};
 
 	// Optional custom login branding (router name + uploaded logo).
 	const protonResp = ubus.call('uci', 'get', { config: 'proton2025', section: 'settings' });
@@ -23,7 +23,7 @@
 		}
 		return mode === 'light' ? 'light' : 'dark';
 	}
-	const serverTheme = resolveServerTheme(protonSettings.theme_mode || 'auto');
+	const serverTheme = resolveServerTheme(protonSettings.mode || 'auto');
 
 	const loginBranding = (protonSettings.login_branding == '1');
 	const loginLogoOnly = (protonSettings.login_logo_only == '1');
@@ -83,6 +83,7 @@
 
     var bools = {
         transparency: true,
+        tab_outline: true,
         animations: true,
         services_log: true,
         log_highlight: true,
@@ -191,18 +192,37 @@
 	// Animations
 	if (localStorage.getItem('proton-animations') === 'false') document.documentElement.classList.add('proton-no-animations');
 
-	// Background color (set before cascade.css loads to avoid a flash)
+	// Background color and theme-color meta (set before cascade.css loads to avoid a flash)
 	var bgSolid = themeMode === 'light' ? '#ffffff' : '#0f1419';
 	document.documentElement.style.setProperty('background-color', bgSolid);
+	if (document.body) {
+		document.body.style.setProperty('background-color', bgSolid);
+	}
+	var syncThemeColorMeta = function (color) {
+		var meta = document.querySelector('meta[name="theme-color"]');
+		if (meta) meta.setAttribute('content', color);
+	};
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', function () {
+			var cur = document.documentElement.getAttribute('data-theme') === 'light' ? '#ffffff' : '#0f1419';
+			syncThemeColorMeta(cur);
+		}, { once: true });
+	}
 
 	// Live-follow OS theme changes while in 'auto' mode
 	if ((localStorage.getItem('proton-theme-mode') || 'auto') === 'auto' && window.matchMedia) {
 		var mq = window.matchMedia('(prefers-color-scheme: dark)');
 		var applyOsTheme = function (dark) {
 			var theme = dark ? 'dark' : 'light';
+			var color = dark ? '#0f1419' : '#ffffff';
 			document.documentElement.setAttribute('data-theme', theme);
 			document.documentElement.setAttribute('data-darkmode', dark ? 'true' : 'false');
-			document.documentElement.style.setProperty('background-color', dark ? '#0f1419' : '#ffffff');
+			document.documentElement.style.colorScheme = theme;
+			document.documentElement.style.setProperty('background-color', color);
+			if (document.body) {
+				document.body.style.setProperty('background-color', color);
+			}
+			syncThemeColorMeta(color);
 		};
 		if (typeof mq.addEventListener === 'function') {
 			mq.addEventListener('change', function (ev) { applyOsTheme(ev.matches); });
@@ -224,7 +244,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0f1419" />
+<meta name="theme-color" content="{{ serverTheme === 'light' ? '#ffffff' : '#0f1419' }}" />
 <meta name="color-scheme" content="dark light" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -239,8 +259,8 @@
    ÃÂ´ÃÂ¾ ÃÂ·ÃÂ°ÃÂ³Ã‘â‚¬Ã‘Æ’ÃÂ·ÃÂºÃÂ¸ cascade.css. Ãâ€”ÃÂ½ÃÂ°Ã‘â€¡ÃÂµÃÂ½ÃÂ¸ÃÂµ Ã‘ÂÃÂ¾ÃÂ²ÃÂ¿ÃÂ°ÃÂ´ÃÂ°ÃÂµÃ‘â€š Ã‘Â Ã‘â€šÃÂµÃÂ¼, Ã‘â€¡Ã‘â€šÃÂ¾ ÃÂ²Ã‘â€¹Ã‘ÂÃ‘â€šÃÂ°ÃÂ²ÃÂ»Ã‘ÂÃÂµÃ‘â€š
    inline-Ã‘ÂÃÂºÃ‘â‚¬ÃÂ¸ÃÂ¿Ã‘â€š ÃÂ½ÃÂ¸ÃÂ¶ÃÂµ ÃÂ¸ login-bg.css. #}
 <style>
-html { background-color: {{ serverTheme === 'light' ? '#ffffff' : '#0f1419' }} !important; }
-body.login-page { background-color: {{ serverTheme === 'light' ? '#ffffff' : '#0f1419' }} !important; }
+html, body.login-page { background-color: #0f1419; }
+:root[data-theme="light"], :root[data-theme="light"] body.login-page { background-color: #ffffff; }
 </style>
 {# ÃÅ¡ÃÂ»Ã‘Å½Ã‘â€¡ ÃÂ´ÃÂ¾ÃÂ»ÃÂ¶ÃÂµÃÂ½ Ã‘ÂÃÂ¾ÃÂ²ÃÂ¿ÃÂ°ÃÂ´ÃÂ°Ã‘â€šÃ‘Å’ Ã‘Â __pv ÃÂ² header.ut: ÃÂ±ÃÂµÃÂ· ?v= ÃÂ±Ã‘â‚¬ÃÂ°Ã‘Æ’ÃÂ·ÃÂµÃ‘â‚¬ ÃÂ¾Ã‘â€šÃÂ´ÃÂ°Ã‘â€˜Ã‘â€š
    Ã‘ÂÃ‘â€šÃÂ°Ã‘â‚¬Ã‘â€¹ÃÂ¹ cascade.css ÃÂ½ÃÂ° Ã‘ÂÃ‘â€šÃ‘â‚¬ÃÂ°ÃÂ½ÃÂ¸Ã‘â€ ÃÂµ ÃÂ»ÃÂ¾ÃÂ³ÃÂ¸ÃÂ½ÃÂ° ÃÂ¿ÃÂ¾Ã‘ÂÃÂ»ÃÂµ ÃÂ¾ÃÂ±ÃÂ½ÃÂ¾ÃÂ²ÃÂ»ÃÂµÃÂ½ÃÂ¸Ã‘Â Ã‘â€šÃÂµÃÂ¼Ã‘â€¹. #}
