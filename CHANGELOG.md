@@ -2,6 +2,23 @@
 
 All notable changes to luci-theme-proton2025. Source of truth: GitHub Releases.
 
+## [1.4.6.1]
+
+### Features
+
+- **Page breadcrumbs**: Added automatic breadcrumb navigation above `#maincontent` derived from the active LuCI menu path, with clickable parent links and SPA navigation updates.
+- **Command palette quick actions**: Added built-in quick actions to `Ctrl+K` search (theme mode switch, sidebar/menu layout toggle, compact UI density toggle, theme settings, search index rebuild, and reboot), filterable with the `>` prefix.
+- **Mobile bottom navigation bar**: Added an optional fixed 5-item bottom bar on viewports `<= 800px` (`Overview`, `Interfaces`, `Wireless`/`System`, `Search`, `Menu`) with safe-area support and a Layout toggle.
+- **Responsive table cards**: Added stacked card rendering for `data-title` LuCI section tables on viewports `<= 640px`.
+- **Appearance & customization**: Added UI density mode (`Comfortable` / `Compact`), configurable backdrop blur strength (`0–24 px`), curated theme presets, and custom CSS overrides stored in UCI and included in backups.
+
+### Fixes
+
+- **Login template (`sysauth.ut`)**: Guarded `ubus.call('system', 'board')` fallback, fixed `mode` UCI option lookup, removed `!important` from critical login background CSS so light/auto-light modes render cleanly, synced `theme-color` meta, and added `tab_outline` to boolean UCI sync.
+- **Security & ACL**: Enforced strict image data-URI validation for `login_logo` in both RPC and `sysauth.ut`, escaped `loginName`, `hostname`, and inline `<script>` JSON `<` characters, and moved `luci.proton-temp.resetPeaks` to the `write` ACL.
+- **SPA router**: Added `cascade-filemanager.css` to per-page styles and updated `document.title` on client-side navigation.
+- **Updates & defaults**: Locked package installation with `flock -x /tmp/ipkg.lock` during self-update and removed obsolete widget options from the default UCI config.
+
 ## [1.4.6]
 
 ## Changes in version 1.4.6
