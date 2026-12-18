@@ -603,5 +603,14 @@ window.ProtonTranslations = {
   "Rebuild Search Index": "Пересобрать индекс поиска",
   "Open search index tools to rebuild or refresh cached entries": "Открыть инструменты индекса поиска для пересборки кэша",
   "Reboot Router": "Перезагрузить роутер",
-  "Open System → Reboot page": "Открыть страницу System → Reboot"
+  "Open System → Reboot page": "Открыть страницу System → Reboot",
+  "Mobile Bottom Bar": "Нижняя панель на мобильных",
+  "Show a fixed quick-navigation bar at the bottom of the screen on mobile devices.": "Показывать закреплённую панель быстрой навигации внизу экрана на мобильных устройствах.",
+  "Overview": "Обзор",
+  "Interfaces": "Интерфейсы",
+  "Wireless": "Wi-Fi",
+  "System": "Система",
+  "Search": "Поиск",
+  "Menu": "Меню",
+  "Quick navigation": "Быстрая навигация"
 };
