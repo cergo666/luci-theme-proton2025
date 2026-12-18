@@ -27,7 +27,8 @@
 
 	const loginBranding = (protonSettings.login_branding == '1');
 	const loginLogoOnly = (protonSettings.login_logo_only == '1');
-	const loginLogo = protonSettings.login_logo;
+	const rawLoginLogo = protonSettings.login_logo;
+	const loginLogo = (type(rawLoginLogo) == 'string' && length(rawLoginLogo) < 300001 && match(rawLoginLogo, /^data:image\/(png|jpeg|gif|webp|svg\+xml);base64,[A-Za-z0-9+\/=]+$/)) ? rawLoginLogo : '';
 	const customName = protonSettings.login_name;
 	const loginName = (customName != null && customName != '') ? customName : (boardinfo.hostname ?? 'Router');
 
@@ -51,7 +52,7 @@
 (function () {
     "use strict";
 
-    var response = {{ sprintf('%J', { values: clientSettings }) }};
+    var response = {{ replace(sprintf('%J', { values: clientSettings }), '<', '\\u003c') }};
     var settings = response && response.values ? response.values : {};
 
     var map = {
@@ -274,7 +275,7 @@ html, body.login-page { background-color: #0f1419; }
 
 <link rel="icon" href="{{ media }}/img/logo.svg" sizes="any" />
 <link rel="icon" href="{{ media }}/img/icon-192.png" type="image/png" sizes="192x192" />
-<title>{{ _('Authorization Required') }} - {{ boardinfo.hostname ?? '?' }} - LuCI</title>
+<title>{{ _('Authorization Required') }} - {{ entityencode(boardinfo.hostname ?? '?', true) }} - LuCI</title>
 </head>
 <body class="login-page lang_{{ dispatcher.lang }}" data-lang="{{ dispatcher.lang }}">
 <div class="login-container">
@@ -282,7 +283,7 @@ html, body.login-page { background-color: #0f1419; }
 		{% if (loginBranding): %}
 		<div class="login-header login-header-branded">
 			{% if (loginLogo): %}
-			<img class="login-brand-logo" src="{{ loginLogo }}" alt="" />
+			<img class="login-brand-logo" src="{{ entityencode(loginLogo, true) }}" alt="" />
 			{% else %}
 			<svg class="login-brand-logo" viewBox="0 0 60 60" aria-hidden="true">
 				<circle cx="30" cy="30" r="18" fill="var(--proton-accent)" opacity="0.2"/>
@@ -292,7 +293,7 @@ html, body.login-page { background-color: #0f1419; }
 				<ellipse cx="30" cy="30" rx="22" ry="8" fill="none" stroke="var(--proton-accent)" stroke-width="1.5" opacity="0.4" transform="rotate(40 30 30)"/>
 			</svg>
 			{% endif %}
-			{% if (!loginLogoOnly): %}<span class="login-brand-name">{{ loginName }}</span>{% endif %}
+			{% if (!loginLogoOnly): %}<span class="login-brand-name">{{ entityencode(loginName, true) }}</span>{% endif %}
 		</div>
 		{% else %}
 		<div class="login-header">
