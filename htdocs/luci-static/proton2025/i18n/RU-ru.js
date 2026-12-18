@@ -609,6 +609,8 @@ window.ProtonTranslations = {
   "Overview": "Обзор",
   "Interfaces": "Интерфейсы",
   "Wireless": "Wi-Fi",
+  "Firewall": "Межсетевой экран",
+  "Routes": "Маршруты",
   "System": "Система",
   "Search": "Поиск",
   "Menu": "Меню",

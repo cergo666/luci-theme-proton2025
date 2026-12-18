@@ -27,6 +27,8 @@ window.ProtonTranslations = {
   "Overview": "Overview",
   "Interfaces": "Interfaces",
   "Wireless": "Wireless",
+  "Firewall": "Firewall",
+  "Routes": "Routes",
   "System": "System",
   "Search": "Search",
   "Menu": "Menu",
