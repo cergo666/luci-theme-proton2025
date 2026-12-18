@@ -8,7 +8,7 @@ All notable changes to luci-theme-proton2025. Source of truth: GitHub Releases.
 
 - **Page breadcrumbs**: Added automatic breadcrumb navigation above `#maincontent` derived from the active LuCI menu path, with clickable parent links and SPA navigation updates.
 - **Command palette quick actions**: Added built-in quick actions to `Ctrl+K` search (theme mode switch, sidebar/menu layout toggle, compact UI density toggle, theme settings, search index rebuild, and reboot), filterable with the `>` prefix.
-- **Mobile bottom navigation bar**: Added an optional fixed 5-item bottom bar on viewports `<= 800px` (`Overview`, `Interfaces`, `Wireless`/`System`, `Search`, `Menu`) with safe-area support and a Layout toggle.
+- **Mobile bottom navigation bar**: Added an optional fixed 5-item bottom bar on viewports `<= 800px` (`Overview`, `Interfaces`, `Wireless`/`Firewall`/`Routes`, `System`, `Menu`) with safe-area support, light-theme styling, and a Layout toggle.
 - **Responsive table cards**: Added stacked card rendering for `data-title` LuCI section tables on viewports `<= 640px`.
 - **Appearance & customization**: Added UI density mode (`Comfortable` / `Compact`), configurable backdrop blur strength (`0–24 px`), curated theme presets, and custom CSS overrides stored in UCI and included in backups.
 
@@ -18,6 +18,8 @@ All notable changes to luci-theme-proton2025. Source of truth: GitHub Releases.
 - **Security & ACL**: Enforced strict image data-URI validation for `login_logo` in both RPC and `sysauth.ut`, escaped `loginName`, `hostname`, and inline `<script>` JSON `<` characters, and moved `luci.proton-temp.resetPeaks` to the `write` ACL.
 - **SPA router**: Added `cascade-filemanager.css` to per-page styles and updated `document.title` on client-side navigation.
 - **Updates & defaults**: Locked package installation with `flock -x /tmp/ipkg.lock` during self-update and removed obsolete widget options from the default UCI config.
+- **Mobile layout**: Fixed horizontal overflow in `#cbi-wireless` and `#cbi-network-device` on viewports `<= 800px`, extended responsive card tables to `div.table` sections, and added footer clearance above the bottom bar.
+- **Build & menus**: Removed duplicate `BuildPackage` call in `Makefile`, added viewport-constrained scrolling to long submenus (`>12` items), and added a `font-size` scaling fallback for UI zoom on Gecko/Firefox-based browsers.
 
 ## [1.4.6]
 
